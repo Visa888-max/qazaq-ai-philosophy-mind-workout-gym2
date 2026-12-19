@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>История Казахстана: тренажёр к экзамену</title>
+<meta name="claude:search" content="Тренажёр для подготовки к устному экзамену по истории Казахстана. Для каждого вопроса есть лекция, краткий ответ для комиссии, список дат и тест из пяти уровней с повтором уровня при ошибке. Похож на приложение с карточками для заучивания. Материалы добавляются вставкой JSON.">
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#1c2330;--mut:#667085;--line:#dde2ea;--acc:#1d5f94;--accbg:#e4eef7;--gold:#c18a1c;--bad:#b3362c;--badbg:#fbeae8;--ok:#23743f;--okbg:#e5f3ea;--fs:18px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151d;--card:#18202b;--ink:#e6eaf0;--mut:#98a2b3;--line:#2a3442;--acc:#6fb0ea;--accbg:#1b2c40;--gold:#e0ad45;--bad:#f08a80;--badbg:#3a1f1d;--ok:#6fcf8f;--okbg:#17301f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151d;--card:#18202b;--ink:#e6eaf0;--mut:#98a2b3;--line:#2a3442;--acc:#6fb0ea;--accbg:#1b2c40;--gold:#e0ad45;--bad:#f08a80;--badbg:#3a1f1d;--ok:#6fcf8f;--okbg:#17301f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+header a.t{flex:1;font-weight:700;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.2}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:40px}
+button:hover{border-color:var(--acc)}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.p{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:600}
+main{max-width:720px;margin:0 auto;padding:16px 14px 48px}
+h1{font-size:22px;margin:4px 0 4px}
+.mut{color:var(--mut);font-size:14px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:var(--gold)}
+input[type=search]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-bottom:10px}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:8px;color:var(--ink);text-decoration:none}
+a.card:hover{border-color:var(--acc)}
+a.card b{color:var(--acc)}
+.dots{display:flex;gap:5px;margin-top:8px}
+.dots i{width:22px;height:6px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--gold)}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:10px 0 14px}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;white-space:nowrap;padding:8px 12px}
+.tabs button.on{border-bottom-color:var(--acc);color:var(--acc);font-weight:700}
+.txt{font:400 var(--fs)/1.7 Charter,"Iowan Old Style",Georgia,"Times New Roman",serif;max-width:68ch}
+.txt h3{font:700 1.1em/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;margin:1.6em 0 .4em;color:var(--acc)}
+.txt p{margin:.7em 0}.txt li{margin:.35em 0}
+.warn{background:var(--badbg);color:var(--bad);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:15px}
+.note{background:var(--accbg);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:15px}
+.blur{filter:blur(7px);user-select:none}
+ul.f{padding-left:20px}ul.f li{margin:.5em 0;font-size:var(--fs)}
+.lv{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lv button{width:56px;height:56px;border-radius:50%;font-size:20px;font-weight:700}
+.lv button.d{border-color:var(--gold);color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
+.qq{font-size:calc(var(--fs) + 1px);font-weight:600;margin:10px 0 14px;line-height:1.45}
+.o{display:block;width:100%;text-align:left;margin-bottom:8px;padding:12px 14px;line-height:1.4;font-size:calc(var(--fs) - 1px)}
+.o.g{background:var(--okbg);border-color:var(--ok)}
+.o.b{background:var(--badbg);border-color:var(--bad)}
+.ex{margin:12px 0;padding:10px 12px;border-left:4px solid var(--acc);background:var(--accbg);border-radius:0 8px 8px 0}
+textarea{width:100%;min-height:200px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.mis{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:15px}
+
+/* === ИИ-преподаватель === */
+.teacher-entry{display:flex;align-items:center;gap:12px;padding:14px;margin:14px 0;border:2px solid var(--acc);border-radius:12px;background:var(--accbg);color:var(--ink);text-decoration:none}
+.teacher-entry .emoji{font-size:28px}
+.teacher-entry b{display:block;color:var(--acc);font-size:17px}
+.teacher-entry small{display:block;color:var(--mut);margin-top:2px}
+.teacher-panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}
+.teacher-panel label{display:block;font-weight:650;margin:8px 0 5px}
+.teacher-panel input,.teacher-panel select,.teacher-panel textarea{width:100%;min-height:42px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.teacher-panel textarea{min-height:100px}
+.teacher-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.teacher-actions>*{flex:1}
+.teacher-chat{display:flex;flex-direction:column;gap:9px;margin:14px 0}
+.teacher-msg{max-width:96%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
+.teacher-msg.ai{align-self:flex-start;background:var(--accbg)}
+.teacher-msg.user{align-self:flex-end;background:var(--okbg)}
+.teacher-status{font-size:13px;color:var(--mut);min-height:20px;margin:8px 0}
+
+</style>
+</head>
+<body>
+<header>
+<a class="t" href="#">История Казахстана: тренажёр</a>
+<button data-a="fs" data-d="-1" aria-label="Мельче">A−</button>
+<button data-a="fs" data-d="1" aria-label="Крупнее">A+</button>
+<button data-a="theme" aria-label="Тема">◐</button>
+</header>
+<main id="app"></main>
+<script>
+var D=[],P={},S={fs:18,theme:''},tab='lec',Q=null,blur=false,filt='',cur='',sure=false;
+function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+D=ld('kzd',[]);P=ld('kzp',{});S=Object.assign(S,ld('kzs',{}));
+function applyS(){var r=document.documentElement;r.style.setProperty('--fs',S.fs+'px');if(S.theme)r.setAttribute('data-theme',S.theme);else r.removeAttribute('data-theme')}
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function md(t){
+ var out='',list=null;
+ function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>')}
+ function cl(){if(list){out+='</'+list+'>';list=null}}
+ String(t||'').split('\n').forEach(function(raw){
+  var l=raw.trim(),m;
+  if(!l){cl();return}
+  if(m=l.match(/^#{1,4}\s+(.*)/)){cl();out+='<h3>'+inl(m[1])+'</h3>'}
+  else if(m=l.match(/^[-*]\s+(.*)/)){if(list!=='ul'){cl();out+='<ul>';list='ul'}out+='<li>'+inl(m[1])+'</li>'}
+  else if(m=l.match(/^\d+\.\s+(.*)/)){if(list!=='ol'){cl();out+='<ol>';list='ol'}out+='<li>'+inl(m[1])+'</li>'}
+  else{cl();out+='<p>'+inl(l)+'</p>'}
+ });
+ cl();return out}
+function lv(q){var s={};q.quiz.forEach(function(x){s[x.level]=1});return Object.keys(s).map(Number).sort()}
+function pr(q){return P[q.id]||{}}
+function arrs(s){var out=[],re=/\[\s*\{\s*"id"/g,m;while(m=re.exec(s)){var a=m.index,d=0,q=false,e=false,end=-1;for(var i=a;i<s.length;i++){var c=s.charAt(i);if(q){if(e)e=false;else if(c.charCodeAt(0)===92)e=true;else if(c==='"')q=false;continue}if(c==='"')q=true;else if(c==='['||c==='{')d++;else if(c===']'||c==='}'){d--;if(d===0){end=i;break}}}if(end>0){try{out.push(JSON.parse(s.slice(a,end+1)));re.lastIndex=end}catch(x){}}}return out}
+function parse(txt){
+ var s0=txt.replace(/```json|```/g,'').trim(),all=[];arrs(s0).forEach(function(x){if(Array.isArray(x))all=all.concat(x)});
+ if(all.length)return{arr:all.filter(function(x){return x&&x.id!=null&&((x.question&&Array.isArray(x.quiz)&&x.quiz.length)||x.extended)}),warn:false};
+ var s=s0.replace(/\]\s*\[/g,','),a=s.indexOf('['),warn=false;
+ if(a<0)throw new Error('Не нашёл начало списка: символ [');
+ s=s.slice(a);var b=s.lastIndexOf(']'),arr;
+ try{arr=JSON.parse(s.slice(0,b+1))}catch(e){
+  var m=[...s.matchAll(/\}\s*,\s*\{\s*"id"/g)];
+  if(!m.length)throw new Error('Текст JSON повреждён или обрезан: '+e.message);
+  arr=JSON.parse(s.slice(0,m[m.length-1].index+1)+']');warn=true}
+ if(!Array.isArray(arr))throw new Error('Ожидался список вопросов');
+ arr=arr.filter(function(x){return x&&x.id!=null&&((x.question&&Array.isArray(x.quiz)&&x.quiz.length)||x.extended)});
+ return{arr:arr,warn:warn}}
+function add(txt){
+ var r=parse(txt);if(!r.arr.length)throw new Error('Не нашёл ни одного вопроса с тестом');
+ r.arr.forEach(function(n){var i=D.findIndex(function(x){return String(x.id)===String(n.id)});if(i>=0){D[i]=n.quiz?Object.assign({},n.extended?{}:{extended:D[i].extended},n):Object.assign({},D[i],n)}else if(n.quiz)D.push(n)});
+ D.sort(function(a,b){return a.id-b.id});sv('kzd',D);return r}
+function render(){
+ var h=location.hash.slice(1),m=h.match(/^q-(\d+)$/);
+ if(h!==cur){cur=h;tab='lec';Q=null;blur=false;window.scrollTo(0,0)}
+ if(h==='export')return vExp();
+ if(h==='import')return vImp();
+ if(h==='teacher')return vTeacher();
+ if(m){var q=D.find(function(x){return String(x.id)===m[1]});if(q)return vQ(q)}
+ vHome()}
+function vHome(){
+ var tot=0,dn=0;D.forEach(function(q){lv(q).forEach(function(l){tot++;if(pr(q)[l])dn++})});
+ var h='<h1>Вопросы к экзамену</h1>';
+ if(!D.length){$('#app').innerHTML=h+'<a class="teacher-entry" href="#teacher"><span class="emoji">🎓</span><span><b>ИИ-преподаватель</b><small>Пробный экзамен по вашим билетам</small></span></a><div class="note">Пока нет материалов. Сначала добавьте JSON с билетами, чтобы преподаватель мог работать по вашим лекциям.</div><a class="btn p" href="#import" style="display:inline-block;text-decoration:none;padding:10px 16px;border-radius:8px">Добавить вопросы</a>';return}
+ h+='<a class="teacher-entry" href="#teacher"><span class="emoji">🎓</span><span><b>ИИ-преподаватель</b><small>Случайный билет или самостоятельный выбор · голосовой режим</small></span></a>';
+ h+='<div class="mut">Загружено вопросов: '+D.length+'. Пройдено уровней: '+dn+' из '+tot+'.</div><div class="bar"><i style="width:'+(tot?dn/tot*100:0)+'%"></i></div>';
+ h+='<input type="search" id="sq" placeholder="Поиск по вопросам" value="'+esc(filt)+'"><div id="ls"></div><div class="row"><a class="btn" href="#import" style="text-decoration:none">Добавить вопросы</a><a class="btn" href="#export" style="text-decoration:none">Экспорт JSON</a></div>';
+ $('#app').innerHTML=h;list();
+ $('#sq').addEventListener('input',function(e){filt=e.target.value;list()})}
+function list(){
+ var f=filt.toLowerCase();
+ $('#ls').innerHTML=D.filter(function(q){return !f||(q.id+' '+q.question).toLowerCase().indexOf(f)>=0}).map(function(q){
+  return '<a class="card" href="#q-'+q.id+'"><b>'+q.id+'.</b> '+esc(q.question)+'<div class="dots">'+lv(q).map(function(l){return '<i class="'+(pr(q)[l]?'on':'')+'"></i>'}).join('')+'</div></a>'}).join('')||'<p class="mut">Ничего не найдено.</p>'}
+function vQ(q){
+ var T=[['lec','Лекция'],['min','Для комиссии']].concat(q.extended?[['ext','Развёрнуто']]:[],[['fac','Даты и факты'],['quiz','Тест']]);
+ var h='<a href="#" class="mut" style="text-decoration:none">← Все вопросы</a><h1>'+q.id+'. '+esc(q.question)+'</h1><a class="teacher-entry" href="#teacher" onclick="window.__teacherTicket='+JSON.stringify(String(q.id))+'"><span class="emoji">🎓</span><span><b>Подготовиться с ИИ-преподавателем</b><small>Потренироваться по этому билету</small></span></a>';
+ if(/НЕТ/.test(q.source||''))h+='<div class="warn">В УМКД по этому вопросу почти нет материала. Текст составлен по общим источникам, сверьте его с лекциями преподавателя.</div>';
+ else if(q.source)h+='<div class="mut">Источник: '+esc(q.source)+'</div>';
+ h+='<div class="tabs">'+T.map(function(t){return '<button data-a="tab" data-v="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
+ if(tab==='lec')h+='<article class="txt">'+md(q.lecture)+'</article><div class="row"><button class="p" data-a="tab" data-v="min">Дальше: ответ для комиссии</button></div>';
+ else if(tab==='min')h+='<div class="note">Это короткий ответ примерно на 2 минуты. Прочитайте, закройте текст и перескажите вслух.</div><div class="row"><button data-a="blur">'+(blur?'Показать текст':'Скрыть текст')+'</button></div><article class="txt'+(blur?' blur':'')+'">'+md(q.minimum)+'</article><div class="row"><button class="p" data-a="tab" data-v="quiz">Дальше: тест</button></div>';
+ else if(tab==='ext')h+='<div class="note">Развёрнутый ответ на 4–6 минут, на высокий балл. Прочитайте, затем перескажите по плану, не глядя в текст.</div><div class="row"><button data-a="blur">'+(blur?'Показать текст':'Скрыть текст')+'</button></div><article class="txt'+(blur?' blur':'')+'">'+md(q.extended)+'</article>';
+ else if(tab==='fac')h+='<ul class="f">'+(q.facts||[]).map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul>';
+ else h+=qz(q);
+ $('#app').innerHTML=h}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function qz(q){
+ if(!Q){
+  var h='<p class="mut">Пять уровней. Уровень засчитывается, только если все ответы верные. Если ошиблись, пройдите его заново.</p><div class="lv">';
+  lv(q).forEach(function(l){h+='<button data-a="lvl" data-l="'+l+'" class="'+(pr(q)[l]?'d':'')+'" aria-label="Уровень '+l+'">'+l+'</button>'});
+  return h+'</div><p class="mut">Золотой круг означает, что уровень пройден без ошибок.</p>'}
+ if(Q.i<Q.items.length){
+  var it=Q.items[Q.i],h='<div class="mut">Уровень '+Q.l+', вопрос '+(Q.i+1)+' из '+Q.items.length+'</div><div class="qq">'+esc(it.q)+'</div>';
+  it.o.forEach(function(o,i){var c=Q.sel==null?'':(o.c?' g':(i===Q.sel?' b':''));h+='<button class="o'+c+'" data-a="opt" data-i="'+i+'"'+(Q.sel!=null?' disabled':'')+'>'+esc(o.t)+'</button>'});
+  if(Q.sel!=null)h+='<div class="ex">'+esc(it.e)+'</div><div class="row"><button class="p" data-a="next">'+(Q.i+1<Q.items.length?'Дальше':'Результат')+'</button></div>';
+  return h}
+ var ok=Q.w.length===0,h='<h1>'+(ok?'Уровень '+Q.l+' пройден':'Уровень '+Q.l+' не засчитан')+'</h1><p>Верно: '+(Q.items.length-Q.w.length)+' из '+Q.items.length+'.</p>';
+ Q.w.forEach(function(it){var r=it.o.filter(function(o){return o.c})[0];h+='<div class="mis"><b>'+esc(it.q)+'</b><br>Верный ответ: '+esc(r.t)+'<br><span class="mut">'+esc(it.e)+'</span></div>'});
+ h+='<div class="row">';
+ if(ok){var n=lv(q).filter(function(l){return l>Q.l})[0];if(n)h+='<button class="p" data-a="lvl" data-l="'+n+'">Уровень '+n+'</button>';else h+='<div class="note">Все уровни пройдены. Вернитесь к этому вопросу через день и пройдите заново.</div>'}
+ else h+='<button class="p" data-a="lvl" data-l="'+Q.l+'">Пройти уровень заново</button>';
+ return h+'<button data-a="menu">К уровням</button></div>'}
+function vExp(){
+ var s=JSON.stringify(D),kb=Math.round(s.length/1024);
+ $('#app').innerHTML='<a href="#" class="mut" style="text-decoration:none">← Все вопросы</a><h1>Экспорт данных</h1><p class="mut">Вопросов: '+D.length+', размер около '+kb+' КБ. Скопируйте текст и сохраните в заметки или в файл на компьютере. Позже его можно вставить обратно через «Добавить вопросы». Прогресс по уровням в копию не входит.</p><div class="row"><button class="p" data-a="cp">Скопировать всё</button></div><div id="msg"></div><textarea id="ex" readonly style="min-height:300px"></textarea>';
+ $('#ex').value=s}
+function vImp(){
+ $('#app').innerHTML='<a href="#" class="mut" style="text-decoration:none">← Все вопросы</a><h1>Добавить вопросы</h1><p class="mut">Вставьте ответ Gemini целиком или выберите файл. Порции можно добавлять по очереди: вопросы с тем же номером обновятся. Сейчас загружено: '+D.length+'.</p><textarea id="ta" placeholder="[ { &quot;id&quot;: 1, … } ]"></textarea><div class="row"><button class="p" data-a="imp">Добавить</button><input type="file" id="fl" accept=".json,.txt"></div><div id="msg"></div><div class="row"><button data-a="exp">Сохранить копию: показать данные</button></div><textarea id="ex" style="display:none" readonly></textarea><div class="row"><button data-a="clr">Удалить все данные и прогресс</button></div><p class="mut">Данные хранятся только в этом браузере. На другом устройстве вставьте JSON заново.</p>';
+ $('#fl').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$('#ta').value=r.result};r.readAsText(f)})}
+
+/* ===== ИИ-преподаватель. Пользователь использует собственный Gemini API key. ===== */
+var Teacher={ticket:null,mode:'exam',messages:[],busy:false,recognition:null};
+function teacherKey(){try{return sessionStorage.getItem('history_exam_gemini_key')||''}catch(e){return''}}
+function teacherSelected(){return D.find(function(x){return String(x.id)===String(Teacher.ticket)})}
+function teacherMaterial(q){
+ return [
+  'НОМЕР БИЛЕТА: '+q.id,
+  'ФОРМУЛИРОВКА ВОПРОСА: '+(q.question||'не указана'),
+  'ЛЕКЦИЯ: '+(q.lecture||'в JSON отсутствует'),
+  'КОРОТКИЙ ОТВЕТ ДЛЯ КОМИССИИ: '+(q.minimum||'в JSON отсутствует'),
+  'РАЗВЁРНУТЫЙ ОТВЕТ: '+(q.extended||'в JSON отсутствует'),
+  'ДАТЫ И ФАКТЫ: '+(Array.isArray(q.facts)?q.facts.join('\n'):'в JSON отсутствуют'),
+  'ТЕСТОВЫЕ ВОПРОСЫ: '+(Array.isArray(q.quiz)?q.quiz.map(function(x){return x.q+' Варианты: '+(x.options||[]).join('; ')}).join('\n'):'в JSON отсутствуют')
+ ].join('\n\n');
+}
+function teacherPrompt(q){
+ var role=Teacher.mode==='exam'
+ ?'ТВОЯ РОЛЬ: Ты — опытный, требовательный, но доброжелательный преподаватель и член экзаменационной комиссии по истории Казахстана. Проводи реалистичный устный пробный экзамен. Сначала поприветствуй студента, назови номер и тему билета, затем задавай вопросы по одному. Не показывай готовый ответ заранее. После каждого ответа оцени его по существу: точность фактов, полнота, логика, причинно-следственные связи и умение объяснять значение событий. Скажи, что было верно, чего не хватило, исправь ошибки на основе материалов и задай один уточняющий вопрос. Не переходи дальше, пока студент не ответил. В конце дай итоговую оценку по шкале 0–100, краткое обоснование и список тем для повторения.'
+ :'ТВОЯ РОЛЬ: Ты — терпеливый и сильный преподаватель по истории Казахстана, который готовит студента к устному экзамену перед комиссией. Помогай понять тему, а не просто заучить текст. Объясняй контекст, последовательность событий, причины, ход и последствия, связывай факты в логичную историю. Задавай вопросы для проверки понимания, помогай улучшить устный ответ и показывай, как построить связный ответ комиссии.';
+ return role+
+ '\n\nСТРОГОЕ ПРАВИЛО ИСТОЧНИКОВ: основной и единственный источник фактов — материалы выбранного билета ниже, которые пользователь загрузил в JSON. Не подключай интернет и не добавляй сведения из памяти модели как будто они есть в лекции. Не выдумывай даты, имена, события, цитаты или трактовки. Если в материалах нет ответа, прямо скажи: «В загруженных материалах этого нет». Если для объяснения не хватает контекста, обозначь это, а не додумывай. Можно логично переформулировать и связывать сведения, уже присутствующие в материалах, не искажая их.';
+ return role+
+ '\n\nСТИЛЬ: говори на русском языке, естественно, понятно и достаточно подробно. Не отвечай сухим перечнем дат. Объясняй, почему события связаны и к чему привели. Не делай вид, что студент уже знает тему. Не выдавай сразу весь готовый ответ, если идёт режим экзамена. Один вопрос или одна задача за сообщение. Будь уважительным, без унижения студента.';
+}
+function teacherStatus(t){var e=$('#teacherStatus');if(e)e.textContent=t||''}
+function teacherDrawChat(){
+ var e=$('#teacherChat');if(!e)return;
+ e.innerHTML=Teacher.messages.map(function(m){return '<div class="teacher-msg '+(m.role==='user'?'user':'ai')+'">'+md(m.text)+'</div>'}).join('');
+ e.scrollTop=e.scrollHeight;
+}
+function vTeacher(){
+ if(Teacher.ticket==null&&window.__teacherTicket!=null)Teacher.ticket=String(window.__teacherTicket);
+ if(Teacher.ticket==null&&D.length)Teacher.ticket=String(D[0].id);
+ var key=teacherKey(),q=teacherSelected();
+ var h='<a href="#" class="mut" style="text-decoration:none">← Вернуться к билетам</a><h1>🎓 ИИ-преподаватель</h1><p class="mut">Пробный экзамен по билетам и лекциям, которые вы самостоятельно загрузили через JSON.</p>';
+ if(!D.length){h+='<div class="warn">Сначала добавьте JSON с билетами через кнопку «Добавить вопросы».</div><a class="btn p" href="#import" style="display:inline-block;text-decoration:none">Добавить JSON</a>';$('#app').innerHTML=h;return}
+ h+='<div class="teacher-panel"><label for="teacherKey">Ваш личный Gemini API Key</label><input id="teacherKey" type="password" autocomplete="off" placeholder="Вставьте ключ из Google AI Studio" value="'+(key?'••••••••••••••••':'')+'"><div class="mut">Ключ хранится только в sessionStorage этой вкладки и очищается после её закрытия. Не вставляйте ключ в JSON или публичный HTML.</div><div class="teacher-actions"><button class="p" data-a="teacherSave">Подключить ключ</button><button data-a="teacherForget">Удалить ключ</button></div></div>';
+ h+='<div class="teacher-panel"><label for="teacherTicket">Экзаменационный билет</label><select id="teacherTicket">'+D.map(function(x){return '<option value="'+esc(x.id)+'" '+(q&&String(q.id)===String(x.id)?'selected':'')+'>Билет '+esc(x.id)+' — '+esc(x.question||'Без названия')+'</option>'}).join('')+'</select><div class="teacher-actions"><button data-a="teacherRandom">🎲 Случайный билет</button><button class="p" data-a="teacherStart">Начать подготовку</button></div><div class="mut">Доступно билетов/вопросов: '+D.length+'.</div></div>';
+ h+='<div class="teacher-actions"><button data-a="teacherExam" class="'+(Teacher.mode==='exam'?'p':'')+'">Режим экзамена</button><button data-a="teacherTutor" class="'+(Teacher.mode==='tutor'?'p':'')+'">Режим репетитора</button></div>';
+ h+='<div id="teacherChat" class="teacher-chat"></div><div id="teacherStatus" class="teacher-status"></div>';
+ h+='<div class="teacher-panel"><label for="teacherInput">Ваш ответ преподавателю</label><textarea id="teacherInput" placeholder="Напишите ответ или вопрос..."></textarea><div class="teacher-actions"><button class="p" data-a="teacherSend">Отправить</button><button data-a="teacherListen">🎙️ Ответить голосом</button><button data-a="teacherStop">Остановить микрофон</button></div><div class="teacher-actions"><button data-a="teacherSpeak">🔊 Озвучить ответ</button><button data-a="teacherClear">Новый диалог</button></div><div class="mut">Голосовой ввод использует распознавание речи браузера; озвучивание — системный голос устройства.</div></div>';
+ h+='<div class="note">Gemini API может иметь лимиты бесплатного тарифа и требования по доступу. API-ключ отправляется напрямую в Google Gemini API из браузера. Используйте только собственный ключ.</div>';
+ $('#app').innerHTML=h;teacherDrawChat();
+}
+async function teacherAsk(text){
+ var key=teacherKey(),q=teacherSelected();
+ if(!key){teacherStatus('Сначала введите API-ключ и нажмите «Подключить ключ».');return}
+ if(!q){teacherStatus('Выберите билет.');return}
+ if(Teacher.busy)return;
+ Teacher.busy=true;teacherStatus('Преподаватель формирует ответ…');
+ var history=Teacher.messages.map(function(m){return{role:m.role==='assistant'?'model':'user',parts:[{text:m.text}]}});
+ history.push({role:'user',parts:[{text:text}]});
+ try{
+  var response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',{
+   method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
+   body:JSON.stringify({systemInstruction:{parts:[{text:teacherPrompt(q)+'\n\nМАТЕРИАЛЫ ВЫБРАННОГО БИЛЕТА:\n'+teacherMaterial(q)}]},contents:history,generationConfig:{temperature:0.55,maxOutputTokens:1800}})
+  });
+  var data=await response.json();
+  if(!response.ok)throw new Error(data&&data.error&&data.error.message?data.error.message:'HTTP '+response.status);
+  var answer=(data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts||[]).map(function(x){return x.text||''}).join('\n').trim();
+  if(!answer)throw new Error('Gemini не вернул текст. Попробуйте ещё раз.');
+  Teacher.messages.push({role:'user',text:text},{role:'assistant',text:answer});teacherDrawChat();teacherStatus('Ответ готов.');
+ }catch(e){teacherStatus('Не удалось получить ответ: '+e.message)}
+ finally{Teacher.busy=false}
+}
+function teacherStart(){
+ if($('#teacherTicket'))Teacher.ticket=$('#teacherTicket').value;
+ var q=teacherSelected();if(!q){teacherStatus('Выберите билет.');return}
+ Teacher.messages=[];teacherDrawChat();
+ teacherAsk(Teacher.mode==='exam'?'Начни экзамен. Представься как экзаменатор, назови билет №'+q.id+' и задай первый вопрос по его теме. Не показывай ответ.':'Начни занятие по билету №'+q.id+'. Кратко обозначь тему и спроси, с какой частью студенту нужна помощь.');
+}
+function teacherListen(){
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){teacherStatus('Голосовой ввод не поддерживается этим браузером. Попробуйте актуальный Chrome.');return}
+ try{
+  if(Teacher.recognition)Teacher.recognition.stop();
+  var r=new SR();Teacher.recognition=r;r.lang='ru-RU';r.interimResults=true;r.continuous=false;
+  r.onstart=function(){teacherStatus('Слушаю… Говорите.');};
+  r.onresult=function(e){var v='';for(var i=e.resultIndex;i<e.results.length;i++)v+=e.results[i][0].transcript;if($('#teacherInput'))$('#teacherInput').value=v;};
+  r.onerror=function(e){teacherStatus('Ошибка микрофона: '+e.error)};
+  r.onend=function(){Teacher.recognition=null;if($('#teacherStatus')&&$('#teacherStatus').textContent==='Слушаю… Говорите.')teacherStatus('Речь распознана. Нажмите «Отправить».')};
+  r.start();
+ }catch(e){teacherStatus('Не удалось включить микрофон: '+e.message)}
+}
+function teacherSpeak(){
+ var m=Teacher.messages.slice().reverse().find(function(x){return x.role==='assistant'});
+ if(!m){teacherStatus('Пока нет ответа для озвучивания.');return}
+ if(!window.speechSynthesis){teacherStatus('Озвучивание не поддерживается.');return}
+ speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(m.text);u.lang='ru-RU';speechSynthesis.speak(u);
+}
+
+var A={
+ tab:function(d){tab=d.v;Q=null;render();window.scrollTo(0,0)},
+ blur:function(){blur=!blur;render()},
+ lvl:function(d){var q=D.find(function(x){return 'q-'+x.id===location.hash.slice(1)});var l=+d.l;
+  Q={l:l,i:0,sel:null,w:[],items:shuf(q.quiz.filter(function(x){return x.level===l})).map(function(x){return{q:x.q,e:x.explain,o:shuf(x.options.map(function(t,i){return{t:t,c:i===x.answer}}))}})};render();window.scrollTo(0,0)},
+ opt:function(d){if(Q.sel!=null)return;Q.sel=+d.i;var it=Q.items[Q.i];if(!it.o[Q.sel].c)Q.w.push(it);render()},
+ next:function(){var q=D.find(function(x){return 'q-'+x.id===location.hash.slice(1)});Q.i++;Q.sel=null;
+  if(Q.i>=Q.items.length&&!Q.w.length){P[q.id]=P[q.id]||{};P[q.id][Q.l]=true;sv('kzp',P)}render();window.scrollTo(0,0)},
+ menu:function(){Q=null;render()},
+ fs:function(d){S.fs=Math.max(14,Math.min(26,S.fs+ +d.d));sv('kzs',S);applyS()},
+ theme:function(){S.theme=S.theme===''?'dark':S.theme==='dark'?'light':'';sv('kzs',S);applyS()},
+ imp:function(){var m=$('#msg');try{var r=add($('#ta').value);m.innerHTML='<div class="note">Добавлено вопросов: '+r.arr.length+'. Всего: '+D.length+'.'+(r.warn?' Последний вопрос был обрезан и пропущен, запросите его у Gemini ещё раз.':'')+' <a href="#">К списку</a></div>';$('#ta').value=''}catch(e){m.innerHTML='<div class="warn">'+esc(e.message)+'</div>'}},
+ exp:function(){var t=$('#ex'),s=JSON.stringify(D),m=$('#msg'),h='<div class="note">Выделите весь текст в поле и скопируйте вручную.</div>';t.style.display='block';t.value=s;t.focus();t.select();try{navigator.clipboard.writeText(s).then(function(){m.innerHTML='<div class="note">Скопировано. Вставьте в заметки или отправьте себе в мессенджер. Восстановить можно кнопкой «Добавить».</div>'},function(){m.innerHTML=h})}catch(e){m.innerHTML=h}},
+ cp:function(){var t=$('#ex'),m=$('#msg'),h='<div class="note">Выделите текст в поле (Ctrl+A) и скопируйте вручную (Ctrl+C).</div>';t.focus();t.select();try{navigator.clipboard.writeText(t.value).then(function(){m.innerHTML='<div class="note">Скопировано.</div>'},function(){m.innerHTML=h})}catch(e){m.innerHTML=h}},
+ clr:function(d){var b=document.querySelector('[data-a=clr]');if(!sure){sure=true;b.textContent='Нажмите ещё раз, чтобы удалить всё';return}sure=false;D=[];P={};sv('kzd',D);sv('kzp',P);render()},
+ teacherSave:function(){var el=$('#teacherKey'),v=el?el.value.trim():'';if(v==='••••••••••••••••')v=teacherKey();if(!v){teacherStatus('Введите API-ключ.');return}try{sessionStorage.setItem('history_exam_gemini_key',v);teacherStatus('Ключ подключён в этой вкладке.')}catch(e){teacherStatus('Браузер не разрешил сохранить ключ.')}if(el)el.value='••••••••••••••••'},
+ teacherForget:function(){try{sessionStorage.removeItem('history_exam_gemini_key')}catch(e){}var el=$('#teacherKey');if(el)el.value='';teacherStatus('Ключ удалён из этой вкладки.')},
+ teacherRandom:function(){if(!D.length)return;var a=D.filter(function(x){return String(x.id)!==String(Teacher.ticket)});if(!a.length)a=D;Teacher.ticket=String(a[Math.floor(Math.random()*a.length)].id);render()},
+ teacherStart:function(){teacherStart()},
+ teacherExam:function(){Teacher.mode='exam';render()},
+ teacherTutor:function(){Teacher.mode='tutor';render()},
+ teacherSend:function(){var el=$('#teacherInput'),v=el?el.value.trim():'';if(!v)return;if(el)el.value='';teacherAsk(v)},
+ teacherListen:function(){teacherListen()},
+ teacherStop:function(){if(Teacher.recognition){Teacher.recognition.stop();Teacher.recognition=null}teacherStatus('Микрофон остановлен.')},
+ teacherSpeak:function(){teacherSpeak()},
+ teacherClear:function(){Teacher.messages=[];teacherDrawChat();teacherStatus('Диалог очищен.')}
+};
+document.addEventListener('click',function(e){var t=e.target.closest('[data-a]');if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset)});
+window.addEventListener('hashchange',render);
+applyS();render();
+</script>
+</body>
+</html>
